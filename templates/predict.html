@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Predict - Employee Productivity Prediction</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background-image: url('https://i.pinimg.com/1200x/fa/35/85/fa3585d39e9baa46c3575f351607c3d8.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    select, input {
+      background-color: rgba(255, 255, 255, 0.9);
+    }
+  </style>
+</head>
+<body class="font-sans text-white min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="bg-gradient-to-r from-green-700 via-emerald-600 to-green-700 p-4 shadow-md">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-white text-2xl font-extrabold drop-shadow-md">🌿 Employee Productivity</h1>
+      <div>
+        <a href="/" class="text-white mx-4 hover:underline">Home</a>
+        <a href="/about" class="text-white mx-4 hover:underline">About</a>
+        <a href="/predict" class="text-white mx-4 hover:underline">Predict</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Prediction Form -->
+  <div class="flex-grow flex items-center justify-center p-6">
+    <div class="glass p-10 max-w-5xl w-full shadow-lg">
+      <h2 class="text-4xl font-bold mb-8 text-center drop-shadow-md">📊 Enter Data for Prediction</h2>
+      <form action="/submit" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <div>
+          <label for="quarter" class="block text-lg mb-1">Quarter:</label>
+          <select name="quarter" class="w-full p-2 border rounded text-black">
+            <option value="Quarter1">Quarter1</option>
+            <option value="Quarter2">Quarter2</option>
+            <option value="Quarter3">Quarter3</option>
+            <option value="Quarter4">Quarter4</option>
+            <option value="Quarter5">Quarter5</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="department" class="block text-lg mb-1">Department:</label>
+          <select name="department" class="w-full p-2 border rounded text-black">
+            <option value="sweing">Sewing</option>
+            <option value="finishing">Finishing</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="day" class="block text-lg mb-1">Day:</label>
+          <select name="day" class="w-full p-2 border rounded text-black">
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Saturday">Saturday</option>
+            <option value="Sunday">Sunday</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="team" class="block text-lg mb-1">Team:</label>
+          <input type="number" name="team" class="w-full p-2 border rounded text-black" min="1" max="12" required />
+        </div>
+
+        <div>
+          <label for="targeted_productivity" class="block text-lg mb-1">Targeted Productivity:</label>
+          <input type="number" name="targeted_productivity" class="w-full p-2 border rounded text-black" step="0.01" min="0" max="1" required />
+        </div>
+
+        <div>
+          <label for="smv" class="block text-lg mb-1">SMV:</label>
+          <input type="number" name="smv" class="w-full p-2 border rounded text-black" step="0.01" min="0" required />
+        </div>
+
+        <div>
+          <label for="over_time" class="block text-lg mb-1">Over Time (minutes):</label>
+          <input type="number" name="over_time" class="w-full p-2 border rounded text-black" min="0" required />
+        </div>
+
+        <div>
+          <label for="incentive" class="block text-lg mb-1">Incentive:</label>
+          <input type="number" name="incentive" class="w-full p-2 border rounded text-black" min="0" required />
+        </div>
+
+        <div>
+          <label for="idle_time" class="block text-lg mb-1">Idle Time (minutes):</label>
+          <input type="number" name="idle_time" class="w-full p-2 border rounded text-black" min="0" required />
+        </div>
+
+        <div>
+          <label for="idle_men" class="block text-lg mb-1">Idle Men:</label>
+          <input type="number" name="idle_men" class="w-full p-2 border rounded text-black" min="0" required />
+        </div>
+
+        <div>
+          <label for="no_of_style_change" class="block text-lg mb-1">No. of Style Changes:</label>
+          <input type="number" name="no_of_style_change" class="w-full p-2 border rounded text-black" min="0" required />
+        </div>
+
+        <div>
+          <label for="no_of_workers" class="block text-lg mb-1">No. of Workers:</label>
+          <input type="number" name="no_of_workers" class="w-full p-2 border rounded text-black" min="0" required />
+        </div>
+
+        <div>
+          <label for="month" class="block text-lg mb-1">Month:</label>
+          <input type="number" name="month" class="w-full p-2 border rounded text-black" min="1" max="12" required />
+        </div>
+
+        <div class="col-span-1 md:col-span-2 text-center mt-4">
+          <button type="submit" class="bg-green-600 hover:bg-green-700 transition-colors px-6 py-3 rounded-full text-white font-semibold shadow-md">
+            🔍 Submit for Prediction
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

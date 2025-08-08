@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About - Employee Productivity Prediction</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background-image: url('https://i.pinimg.com/736x/9d/6b/af/9d6baf6d9fbc4aa810f9f78b8f42616a.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body class="font-sans text-white min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="bg-gradient-to-r from-green-700 via-emerald-600 to-green-700 p-4 shadow-md">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-white text-2xl font-extrabold drop-shadow-md">🌿 Employee Productivity</h1>
+      <div>
+        <a href="/" class="text-white mx-4 hover:underline">Home</a>
+        <a href="/about" class="text-white mx-4 hover:underline">About</a>
+        <a href="/predict" class="text-white mx-4 hover:underline">Predict</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="flex-grow flex items-center justify-center p-6">
+    <div class="glass p-10 max-w-3xl w-full shadow-lg">
+      <h2 class="text-4xl font-bold mb-6 drop-shadow-md text-center">🌱 About This Project</h2>
+      <p class="text-lg mb-4 text-white">
+        This project aims to predict employee productivity in a garment manufacturing environment using advanced machine learning techniques.
+      </p>
+      <p class="text-lg mb-4 text-white">
+        It utilizes the <strong>Garments Worker Productivity dataset</strong> and factors like team, targeted productivity,
+        SMV (Standard Minute Value), overtime, and more to forecast actual productivity.
+      </p>
+      <p class="text-lg mb-4 text-white">
+        Built with a Flask backend and an XGBoost model, the system allows users to enter values through a web interface
+        and receive near-instant productivity predictions.
+      </p>
+      <p class="text-lg text-white">
+        The goal is to demonstrate full-stack development skills, from <strong>data preprocessing</strong> and
+        <strong>model training</strong> to <strong>interactive UI</strong> and seamless deployment.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
