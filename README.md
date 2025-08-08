@@ -12,19 +12,33 @@ Dropped Features: wip (due to missing values), date (converted to month)
 
 Project Structure
 Employee_Productivity_Prediction/
+
 ├── app.py                  # Flask server-side script
+
 ├── gwp.pkl                # Saved Random Forest model
+
 ├── label_encoder.pkl      # Saved MultiColumnLabelEncoder
+
 ├── utils.py               # Utility module for MultiColumnLabelEncoder
+
 ├── Training/
+
 │   └── Employee_Prediction.py  # Data preprocessing and model training
+
 │   └── Employee_Prediction.ipynb  # Data preprocessing and model training and EDA part
+
 ├── templates/
+
 │   ├── about.html         # About page
+
 │   ├── home.html          # Home page
+
 │   ├── predict.html       # Input form for predictions
+
 │   └── submit.html        # Prediction result page
+
 ├── IBM/
+
 │   └── (placeholder for IBM deployment files)
 
 Methodology
